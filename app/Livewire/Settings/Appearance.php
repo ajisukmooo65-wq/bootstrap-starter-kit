@@ -10,21 +10,21 @@ use Livewire\Attributes\Layout;
 class Appearance extends Component
 {
     public $theme = 'light';
+    public bool $saved = false;
 
     public function mount()
     {
         $this->theme = Setting::get('theme', 'light');
     }
 
-    public function updatedTheme($value)
-    {
-        Setting::set('theme', $value);
-        $this->dispatch('settings-saved');
-    }
-
     public function saveAppearance()
     {
+        $this->validate([
+            'theme' => 'required|in:light,dark,system',
+        ]);
+
         Setting::set('theme', $this->theme);
-        $this->dispatch('settings-saved');
+
+        $this->saved = true;
     }
 }

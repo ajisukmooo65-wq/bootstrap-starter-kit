@@ -14,6 +14,18 @@
                     <i class="bi bi-grid me-2"></i> Dashboard
                 </a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link d-flex align-items-center {{ request()->routeIs('projects*') ? 'active' : '' }}"
+                    wire:navigate href="{{ route('projects.index') }}">
+                    <i class="bi bi-kanban me-2"></i> Projects
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link d-flex align-items-center {{ request()->routeIs('team.invites*') ? 'active' : '' }}"
+                    wire:navigate href="{{ route('team.invites.index') }}">
+                    <i class="bi bi-people me-2"></i> Team Invites
+                </a>
+            </li>
         </ul>
     </div>
 

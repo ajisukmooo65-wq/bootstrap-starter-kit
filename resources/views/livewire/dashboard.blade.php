@@ -7,23 +7,23 @@
         <h3 class="fw-semibold">Dashboard</h3>
         <div class="btn-toolbar mb-2 mb-md-0">
             <div class="btn-group me-2">
-                <button type="button" class="btn btn-sm btn-outline-primary">
+                <a href="{{ route('dashboard.share') }}" class="btn btn-sm btn-outline-primary">
                     <i class="bi bi-share me-1"></i> Share
-                </button>
-                <button type="button" class="btn btn-sm btn-outline-primary">
+                </a>
+                <a href="{{ route('dashboard.export') }}" class="btn btn-sm btn-outline-primary">
                     <i class="bi bi-download me-1"></i> Export
-                </button>
+                </a>
             </div>
             <div class="dropdown">
                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
                     data-bs-toggle="dropdown">
-                    <i class="bi bi-calendar3 me-1"></i> This week
+                    <i class="bi bi-calendar3 me-1"></i> {{ ucfirst($period) }}
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item bi bi-calendar-day" href="#"> Today</a></li>
-                    <li><a class="dropdown-item bi bi-calendar-week" href="#"> This week</a></li>
-                    <li><a class="dropdown-item bi bi-calendar-month" href="#"> This month</a></li>
-                    <li><a class="dropdown-item bi bi-calendar3" href="#"> This year</a></li>
+                    <li><a class="dropdown-item bi bi-calendar-day {{ $period === 'today' ? 'active' : '' }}" href="{{ route('dashboard', ['period' => 'today']) }}"> Today</a></li>
+                    <li><a class="dropdown-item bi bi-calendar-week {{ $period === 'week' ? 'active' : '' }}" href="{{ route('dashboard', ['period' => 'week']) }}"> This week</a></li>
+                    <li><a class="dropdown-item bi bi-calendar-month {{ $period === 'month' ? 'active' : '' }}" href="{{ route('dashboard', ['period' => 'month']) }}"> This month</a></li>
+                    <li><a class="dropdown-item bi bi-calendar3 {{ $period === 'year' ? 'active' : '' }}" href="{{ route('dashboard', ['period' => 'year']) }}"> This year</a></li>
                 </ul>
             </div>
         </div>
@@ -36,14 +36,12 @@
                 <div class="card-body">
                     <div class="d-flex align-items-start justify-content-between">
                         <div>
-                            <h6 class="card-title mb-2">Total Users</h6>
-                            <h2 class="mb-1 fw-bold">2.6K</h2>
-                            <p class="mb-0 text-success small">
-                                <i class="bi bi-arrow-up me-1"></i>12.5% increase
-                            </p>
+                            <h6 class="card-title mb-2">Projects</h6>
+                            <h2 class="mb-1 fw-bold">{{ $projectsCount }}</h2>
+                            <p class="mb-0 text-muted small">Your current project total</p>
                         </div>
                         <div class="p-2 bg-primary bg-opacity-10 rounded-3">
-                            <i class="bi bi-people fs-5 text-primary"></i>
+                            <i class="bi bi-kanban fs-5 text-primary"></i>
                         </div>
                     </div>
                 </div>
@@ -54,14 +52,12 @@
                 <div class="card-body">
                     <div class="d-flex align-items-start justify-content-between">
                         <div>
-                            <h6 class="card-title mb-2">Revenue</h6>
-                            <h2 class="mb-1 fw-bold">$32.5K</h2>
-                            <p class="mb-0 text-danger small">
-                                <i class="bi bi-arrow-down me-1"></i>2.1% decrease
-                            </p>
+                            <h6 class="card-title mb-2">Team Invites</h6>
+                            <h2 class="mb-1 fw-bold">{{ $teamInvitesCount }}</h2>
+                            <p class="mb-0 text-muted small">Invitations sent to your team</p>
                         </div>
                         <div class="p-2 bg-success bg-opacity-10 rounded-3">
-                            <i class="bi bi-currency-dollar fs-5 text-success"></i>
+                            <i class="bi bi-people fs-5 text-success"></i>
                         </div>
                     </div>
                 </div>
@@ -72,14 +68,12 @@
                 <div class="card-body">
                     <div class="d-flex align-items-start justify-content-between">
                         <div>
-                            <h6 class="card-title mb-2">Orders</h6>
-                            <h2 class="mb-1 fw-bold">1.2K</h2>
-                            <p class="mb-0 text-success small">
-                                <i class="bi bi-arrow-up me-1"></i>5.7% increase
-                            </p>
+                            <h6 class="card-title mb-2">Pending Items</h6>
+                            <h2 class="mb-1 fw-bold">0</h2>
+                            <p class="mb-0 text-muted small">Add your own workflow stats here</p>
                         </div>
                         <div class="p-2 bg-warning bg-opacity-10 rounded-3">
-                            <i class="bi bi-cart fs-5 text-warning"></i>
+                            <i class="bi bi-hourglass-split fs-5 text-warning"></i>
                         </div>
                     </div>
                 </div>
@@ -90,15 +84,71 @@
                 <div class="card-body">
                     <div class="d-flex align-items-start justify-content-between">
                         <div>
-                            <h6 class="card-title mb-2">Visitors</h6>
-                            <h2 class="mb-1 fw-bold">4.8K</h2>
-                            <p class="mb-0 text-success small">
-                                <i class="bi bi-arrow-up me-1"></i>15.2% increase
-                            </p>
+                            <h6 class="card-title mb-2">Documentation</h6>
+                            <h2 class="mb-1 fw-bold">Ready</h2>
+                            <p class="mb-0 text-muted small">Use these quick actions to add content</p>
                         </div>
                         <div class="p-2 bg-info bg-opacity-10 rounded-3">
-                            <i class="bi bi-graph-up fs-5 text-info"></i>
+                            <i class="bi bi-book fs-5 text-info"></i>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0">Latest Projects</h5>
+                    <a href="{{ route('projects.index') }}" class="btn btn-sm btn-link">View all</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        @forelse($recentProjects as $project)
+                            <div class="list-group-item border-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="mb-1">{{ $project->title }}</h6>
+                                        <p class="text-muted small mb-0">{{ Str::limit($project->description, 80) }}</p>
+                                    </div>
+                                    <span class="badge bg-primary">{{ $project->status }}</span>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="list-group-item border-0">
+                                <p class="mb-0 text-muted">No projects yet. Create one using Quick Actions.</p>
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0">Latest Team Invites</h5>
+                    <a href="{{ route('team.invites.index') }}" class="btn btn-sm btn-link">View all</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        @forelse($recentInvites as $invite)
+                            <div class="list-group-item border-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <h6 class="mb-1">{{ $invite->email }}</h6>
+                                        <p class="text-muted small mb-0">{{ Str::limit($invite->message, 80) }}</p>
+                                    </div>
+                                    <span class="badge bg-success">{{ ucfirst($invite->status) }}</span>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="list-group-item border-0">
+                                <p class="mb-0 text-muted">No team invites yet. Send one using Quick Actions.</p>
+                            </div>
+                        @endforelse
                     </div>
                 </div>
             </div>
@@ -112,7 +162,7 @@
                 <div class="card-header bg-transparent border-0">
                     <div class="d-flex align-items-center justify-content-between">
                         <h5 class="mb-0">Recent Activity</h5>
-                        <button class="btn btn-sm">View All</button>
+                        <a href="{{ route('dashboard.activity') }}" class="btn btn-sm btn-link">View All</a>
                     </div>
                 </div>
                 <div class="card-body p-0">
@@ -148,18 +198,18 @@
                 </div>
                 <div class="card-body">
                     <div class="d-grid gap-2">
-                        <button class="btn btn-outline-primary d-flex align-items-center justify-content-between">
+                        <a href="{{ route('projects.create') }}" class="btn btn-outline-primary d-flex align-items-center justify-content-between">
                             <span><i class="bi bi-plus-circle me-2"></i>New Project</span>
                             <i class="bi bi-chevron-right"></i>
-                        </button>
-                        <button class="btn btn-outline-primary d-flex align-items-center justify-content-between">
+                        </a>
+                        <a href="{{ route('team.invite') }}" class="btn btn-outline-primary d-flex align-items-center justify-content-between">
                             <span><i class="bi bi-people me-2"></i>Invite Team</span>
                             <i class="bi bi-chevron-right"></i>
-                        </button>
-                        <button class="btn btn-outline-primary d-flex align-items-center justify-content-between">
+                        </a>
+                        <a href="{{ route('settings.profile') }}" class="btn btn-outline-primary d-flex align-items-center justify-content-between">
                             <span><i class="bi bi-gear me-2"></i>Settings</span>
                             <i class="bi bi-chevron-right"></i>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="{{ app('settings')['theme']}}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="{{ data_get(app('settings'), 'theme', 'light') }}">
 
 <head>
     <meta charset="utf-8">
@@ -7,6 +7,21 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
+    <script>
+        (function() {
+            const theme = @json(data_get(app('settings'), 'theme', 'light'));
+            const resolvedTheme = theme === 'system'
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : theme;
+            document.documentElement.dataset.bsTheme = resolvedTheme;
+
+            if (theme === 'system') {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+                    document.documentElement.dataset.bsTheme = e.matches ? 'dark' : 'light';
+                });
+            }
+        })();
+    </script>
 
     <!-- Scripts -->
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
